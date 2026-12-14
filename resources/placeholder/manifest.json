@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "name": "Mochi",
+  "species": "cat",
+  "personality": "playful",
+  "sheet": "sheet.png",
+  "cell": {
+    "w": 48,
+    "h": 36
+  },
+  "anchor": {
+    "x": 24,
+    "y": 36
+  },
+  "animations": {
+    "idle": {
+      "row": 0,
+      "frames": 4,
+      "fps": 4,
+      "loop": true
+    },
+    "walk": {
+      "row": 1,
+      "frames": 4,
+      "fps": 8,
+      "loop": true
+    },
+    "run": {
+      "row": 2,
+      "frames": 4,
+      "fps": 12,
+      "loop": true
+    },
+    "sit": {
+      "row": 3,
+      "frames": 4,
+      "fps": 3,
+      "loop": true
+    },
+    "groom": {
+      "row": 4,
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "stretch": {
+      "row": 5,
+      "frames": 4,
+      "fps": 4,
+      "loop": false
+    },
+    "sleep": {
+      "row": 6,
+      "frames": 4,
+      "fps": 2,
+      "loop": true
+    },
+    "jump": {
+      "row": 7,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "pounce": {
+      "row": 8,
+      "frames": 4,
+      "fps": 8,
+      "loop": false
+    },
+    "held": {
+      "row": 9,
+      "frames": 4,
+      "fps": 5,
+      "loop": true
+    },
+    "look_up": {
+      "row": 10,
+      "frames": 4,
+      "fps": 3,
+      "loop": true
+    }
+  }
+}
