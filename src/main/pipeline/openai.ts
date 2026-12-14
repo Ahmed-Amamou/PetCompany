@@ -7,7 +7,7 @@ export interface ModelConfig {
 }
 
 /** Newest first. If a model is not available on the account we fall back to the next one. */
-export const IMAGE_MODEL_FALLBACKS = ['gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5']
+export const IMAGE_MODEL_FALLBACKS = ['gpt-image-2.6-sunburst', 'gpt-image-2.5-sunburst', 'gpt-image-2.5-flare', 'gpt-image-2', 'gpt-image-1.5']
 export const TEXT_MODEL_FALLBACKS = ['gpt-6.3-astra', 'gpt-6.2-sol', 'gpt-5.5', 'gpt-5.4']
 
 export function modelConfigFromEnv(env: NodeJS.ProcessEnv = process.env): ModelConfig {
