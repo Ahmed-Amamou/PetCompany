@@ -209,7 +209,7 @@ export const POSES: Record<AnimName, PoseDef> = {
   },
   held: {
     frames: [
-      'being held up by the scruff: body hanging vertically, legs dangling loosely, tail hanging down, seen from the side',
+      'dangling as if lifted by the scruff by an invisible hand: body hanging vertically, legs dangling loosely, tail hanging down, seen from the side. Draw ONLY the animal: no hand, no arm, no person',
       'same dangling pose, legs swinging slightly to the left',
       'same dangling pose, legs swinging slightly to the right',
       'same dangling pose, looking a bit grumpy, eyes half closed'
@@ -237,7 +237,7 @@ const SPECIES_OVERRIDES: Record<string, Partial<Record<AnimName, PoseDef['frames
       'standing, tail in the middle, head tilted happily'
     ],
     held: [
-      'being held up under the front legs: body hanging vertically, hind legs dangling, tail hanging down',
+      'dangling as if lifted under the front legs by invisible hands: body hanging vertically, hind legs dangling, tail hanging down. Draw ONLY the animal: no hands, no arms, no person',
       'same dangling pose, hind legs swinging slightly to the left',
       'same dangling pose, hind legs swinging slightly to the right',
       'same dangling pose, licking its nose, looking content'
