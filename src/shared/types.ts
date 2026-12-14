@@ -65,12 +65,11 @@ export interface Surface {
   x1: number
   x2: number
   y: number
+  /** Left edge of the owning window, used to carry a perched pet along when the window moves. */
+  ox: number
   kind: 'ground' | 'window'
 }
 
-export interface SensorTick {
-  cursor: { x: number; y: number }
-}
 
 export interface PetAssets {
   manifest: SpriteManifest
