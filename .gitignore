@@ -6,3 +6,4 @@ dist/
 test/output/
 pets-dev/
 resources/pets/*.pet
+pets-shelf/
