@@ -18,3 +18,8 @@ win:
 nsis:
   oneClick: false
   allowToChangeInstallationDirectory: true
+fileAssociations:
+  - ext: pet
+    name: PetCompany pet
+    description: A pixel pet for PetCompany
+    icon: resources/icon.png
