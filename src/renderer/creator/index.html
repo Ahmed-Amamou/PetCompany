@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'" />
+    <title>PetCompany: create your pet</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Pet<span>Company</span></h1>
+      <p class="sub">Turn your real pet into a pixel-art desktop buddy.</p>
+      <ol class="steps">
+        <li data-step="form">1 · Photos</li>
+        <li data-step="base">2 · Sprite</li>
+        <li data-step="poses">3 · Animations</li>
+        <li data-step="done">4 · Adopt</li>
+      </ol>
+    </header>
+
+    <main>
+      <section id="key" class="card" hidden>
+        <h2>Connect OpenAI</h2>
+        <p>Your key is encrypted with your system keychain and only used from this computer.</p>
+        <div class="row">
+          <input id="key-input" type="password" placeholder="sk-..." autocomplete="off" />
+          <button id="key-save" class="primary">Save key</button>
+        </div>
+        <p class="error" id="key-error"></p>
+      </section>
+
+      <section id="form" class="card">
+        <h2>Who are we pixelating?</h2>
+        <label class="drop" id="drop">
+          <input id="photos" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden />
+          <div class="thumbs" id="thumbs"></div>
+          <span class="drop-hint">Drop 1 to 3 photos here, or click to choose.<br /><small>Clear, well-lit, whole body visible works best. A side view helps a lot.</small></span>
+        </label>
+
+        <div class="field">
+          <span class="label">Species *</span>
+          <div class="chips" id="species">
+            <button type="button" data-v="cat" class="on">🐱 Cat</button>
+            <button type="button" data-v="dog">🐶 Dog</button>
+            <button type="button" data-v="rabbit">🐰 Rabbit</button>
+            <button type="button" data-v="hamster">🐹 Hamster</button>
+            <button type="button" data-v="bird">🐦 Bird</button>
+            <button type="button" data-v="other">✨ Other</button>
+          </div>
+          <input id="species-other" placeholder="What animal is it?" hidden />
+        </div>
+
+        <div class="grid2">
+          <label class="field"><span class="label">Name</span><input id="name" placeholder="Mochi" maxlength="30" /></label>
+          <label class="field"><span class="label">Breed</span><input id="breed" placeholder="Domestic shorthair, Shiba Inu…" /></label>
+          <label class="field"><span class="label">Age</span>
+            <select id="age"><option value="">Not sure</option><option value="baby">Baby / young</option><option value="adult">Adult</option><option value="senior">Senior</option></select>
+          </label>
+          <label class="field"><span class="label">Eye colour</span><input id="eyes" placeholder="Green, amber, one blue one brown…" /></label>
+        </div>
+        <label class="field"><span class="label">Coat colours &amp; pattern</span><input id="colors" placeholder="Orange tabby with a cream belly" /></label>
+        <label class="field"><span class="label">Distinctive features</span><textarea id="features" rows="2" placeholder="White sock on front left paw, notch in right ear, red collar with bell…"></textarea></label>
+
+        <div class="field">
+          <span class="label">Personality <small>(changes how it behaves on your desktop)</small></span>
+          <div class="chips" id="personality">
+            <button type="button" data-v="balanced" class="on">😊 Balanced</button>
+            <button type="button" data-v="playful">⚡ Playful</button>
+            <button type="button" data-v="lazy">😴 Lazy</button>
+            <button type="button" data-v="curious">🔍 Curious</button>
+            <button type="button" data-v="grumpy">😾 Grumpy</button>
+          </div>
+        </div>
+
+        <div class="actions">
+          <span class="muted" id="models"></span>
+          <button id="go" class="primary big">Pixelate my pet ✨</button>
+        </div>
+        <p class="error" id="form-error"></p>
+      </section>
+
+      <section id="base" class="card" hidden>
+        <h2 id="base-title">Studying your photos…</h2>
+        <div id="profile" class="profile" hidden></div>
+        <div class="base-view" id="base-view" hidden>
+          <figure><img id="base-raw" alt="Generated sprite" /><figcaption>AI drawing</figcaption></figure>
+          <figure><img id="base-sprite" class="pixel" alt="Pixel sprite" /><figcaption>Final pixel sprite</figcaption></figure>
+        </div>
+        <div class="loader" id="base-loader"><div class="bounce"></div><span id="base-status">Looking closely at every whisker…</span></div>
+        <div id="base-actions" hidden>
+          <label class="field"><span class="label">Not quite right? Tell the artist what to fix</span>
+            <input id="base-tweak" placeholder="Ears should be darker, tail is fluffier, add the white chest patch…" /></label>
+          <div class="actions">
+            <button id="base-retry">↻ Try again</button>
+            <button id="base-ok" class="primary big">That's them! Animate →</button>
+          </div>
+        </div>
+        <p class="error" id="base-error"></p>
+      </section>
+
+      <section id="poses" class="card" hidden>
+        <h2>Bringing them to life</h2>
+        <p class="muted">Each animation is drawn separately. Anything flagged ⚠ can be redrawn with a hint.</p>
+        <div class="pose-grid" id="pose-grid"></div>
+        <div class="actions">
+          <span class="muted" id="poses-status"></span>
+          <button id="adopt" class="primary big" disabled>Adopt 🏠</button>
+        </div>
+        <p class="error" id="poses-error"></p>
+      </section>
+
+      <section id="done" class="card center" hidden>
+        <h2 id="done-title">Welcome home!</h2>
+        <p>Look at the bottom of your screen 👇 You can drag them around, pet them with a click, and switch pets from the tray icon.</p>
+        <p class="muted" id="usage"></p>
+        <button id="again" class="big">Create another pet</button>
+      </section>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>
