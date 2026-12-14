@@ -5,3 +5,4 @@ dist/
 *.log
 test/output/
 pets-dev/
+resources/pets/*.pet
