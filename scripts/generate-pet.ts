@@ -15,7 +15,7 @@ import { PetJob } from '../src/main/pipeline/job'
 import { makeClient, modelConfigFromEnv } from '../src/main/pipeline/openai'
 import { PetStore } from '../src/main/pipeline/store'
 
-config({ quiet: true })
+config({ quiet: true, override: true })
 
 const args = process.argv.slice(2)
 const photos: string[] = []

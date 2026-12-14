@@ -8,7 +8,8 @@ import { petsDir, resourcesDir } from './paths'
 import { loadAssetsFromDir, PetStore } from './pipeline/store'
 import { BUILTIN_PET, getSettings, updateSettings } from './settings'
 
-loadEnv({ path: join(app.getAppPath(), '.env'), quiet: true })
+// override: a project .env must win over a stale system-wide OPENAI_API_KEY
+loadEnv({ path: join(app.getAppPath(), '.env'), quiet: true, override: true })
 
 if (!app.requestSingleInstanceLock()) app.quit()
 
